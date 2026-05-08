@@ -1,0 +1,597 @@
+/* ============================================
+   LMPTR - Moroccan Road Transport Professionals Association
+   Custom Stylesheet
+   ============================================ */
+
+/* CSS Variables for theming */
+:root {
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-secondary: #10b981;
+    --color-secondary-dark: #059669;
+    --color-accent: #3b82f6;
+    --bg-body: #ffffff;
+    --bg-card: #ffffff;
+    --bg-section: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+}
+
+/* Dark mode variables */
+/* Dark mode removed - Light theme only */
+
+
+/* ============================================
+   LOADER
+   ============================================ */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 50%, #1e40af 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ============================================
+   CONTENT VISIBILITY FALLBACK
+   Ensures content is visible even if JS fails
+   ============================================ */
+.hero-badge,
+.hero-title,
+.hero-title span,
+.hero-subtitle,
+.hero-buttons,
+.hero-buttons a {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.about-content > *,
+.about-image,
+.contact-info > div,
+.contact-form,
+#facebook h2,
+#facebook p,
+.fb-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+/* Override fallback when GSAP is active */
+.gsap-active .hero-badge,
+.gsap-active .hero-title,
+.gsap-active .hero-title span,
+.gsap-active .hero-subtitle,
+.gsap-active .hero-buttons,
+.gsap-active .hero-buttons a {
+    opacity: initial !important;
+    visibility: initial !important;
+}
+
+.gsap-active .about-content > *,
+.gsap-active .about-image,
+.gsap-active .contact-info > div,
+.gsap-active .contact-form,
+.gsap-active #facebook h2,
+.gsap-active #facebook p,
+.gsap-active .fb-card {
+    opacity: initial !important;
+    visibility: initial !important;
+    transform: initial !important;
+}
+
+.loader-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+    animation: loaderPulse 2s ease-in-out infinite;
+}
+
+.loader-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    text-align: center;
+    animation: loaderFadeIn 1s ease forwards;
+}
+
+.loader-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    animation: loaderFadeIn 1s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    margin-top: 2rem;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: loaderSpin 1s linear infinite;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(59, 130, 246, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(59, 130, 246, 0.8); }
+}
+
+@keyframes loaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes loaderFadeIn {
+    to { opacity: 1; }
+}
+
+/* ============================================
+   BASE & RESET
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Noto Sans Arabic', 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* RTL/LTR support */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="ltr"] {
+    text-align: left;
+}
+
+/* ============================================
+   HERO GRADIENT
+   ============================================ */
+.hero-gradient {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 25%, #0f766e 50%, #059669 75%, #1d4ed8 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(0);
+}
+
+
+[data-theme="dark"] #navbar {
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+
+#navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-lg);
+}
+
+
+[data-theme="dark"] #navbar.scrolled {
+    background: rgba(15, 23, 42, 0.98);
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ============================================
+   LANGUAGE DROPDOWN
+   ============================================ */
+#langDropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
+/* Mobile Side Menu - RTL (right to left slide) */
+#mobileMenu {
+    right: 0;
+    left: auto;
+    width: 80vw;
+    max-width: 320px;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(20px);
+    box-shadow: -8px 0 32px rgba(0,0,0,0.15);
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+#mobileMenu.active {
+    transform: translateX(0);
+}
+
+#mobileMenu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 49;
+}
+
+#mobileMenu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (min-width: 1024px) {
+    #mobileMenu,
+    #mobileMenu-overlay {
+        display: none;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes floatDelayed {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes scrollDown {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(12px); opacity: 0; }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: floatDelayed 8s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+.animate-scroll-down {
+    animation: scrollDown 2s ease-in-out infinite;
+}
+
+/* ============================================
+   FACEBOOK CARD
+   ============================================ */
+.fb-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.fb-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.fb-card:hover::after {
+    transform: translateX(100%);
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+input, textarea, select {
+    color: var(--text-primary);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Select dropdown styling */
+.network-select {
+    color: var(--text-primary);
+    background-image: none;
+}
+
+.network-select option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .network-select option {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+/* ============================================
+   NETWORK SECTION ANIMATIONS
+   ============================================ */
+@keyframes networkFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.network-form {
+    animation: networkFadeIn 0.8s ease forwards;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: white;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-section);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-primary), var(--color-secondary));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(var(--color-primary-dark), var(--color-secondary-dark));
+}
+
+/* ============================================
+   GALLERY
+   ============================================ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-item .aspect-\[4\/3\] {
+    position: relative;
+    width: 100%;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.gallery-item img.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+.gallery-item:hover img.gallery-img {
+    transform: scale(1.1);
+}
+
+/* Gallery overlay - appears on hover */
+.gallery-item .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 40%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 2rem;
+    pointer-events: none;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-item .gallery-overlay .gallery-icon {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    transform: translateY(12px);
+    transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.gallery-item:hover .gallery-overlay .gallery-icon {
+    transform: translateY(0);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.gallery-item .gallery-overlay p {
+    transform: translateY(8px);
+    transition: transform 0.35s ease 0.05s;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-item:hover .gallery-overlay p {
+    transform: translateY(0);
+}
+
+/* Dark mode gallery */
+[data-theme="dark"] .gallery-item {
+    background: #1e293b;
+}
+
+[data-theme="dark"] .gallery-item .aspect-\[4\/3\] {
+    background: #0f172a;
+}
+
+/* ============================================
+   LIGHTBOX
+   ============================================ */
+#lightbox {
+    transition: opacity 0.3s ease;
+}
+
+#lightbox.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#lightbox:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#lightbox img {
+    animation: lightboxFadeIn 0.3s ease;
+}
+
+@keyframes lightboxFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#lightbox button {
+    transition: all 0.2s ease;
+}
+
+#lightbox button:hover {
+    transform: scale(1.1);
+}
+
+#lightboxPrev:hover,
+#lightboxNext:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+    background: rgba(37, 99, 235, 0.3);
+    color: inherit;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem !important;
+    }
+    
+    .loader-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .loader-title {
+        font-size: 1.1rem;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    #loader {
+        display: none;
+    }
+}
